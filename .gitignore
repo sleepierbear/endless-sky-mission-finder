@@ -1,0 +1,9 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj/
+DerivedData/
+# Generated from Icon/AppIcon.svg by Icon/make_icon.py
+Icon/AppIcon.png
+Icon/AppIcon.icns
+Icon/AppIcon.iconset/
