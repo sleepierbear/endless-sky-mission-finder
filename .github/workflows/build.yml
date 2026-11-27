@@ -80,7 +80,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            build/MissionFinder-*-macOS.zip build/es-missions-*-macOS.zip \
-            --title "Mission Finder $GITHUB_REF_NAME" \
-            --generate-notes
+          assets=(build/MissionFinder-*-macOS.zip build/es-missions-*-macOS.zip)
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # A release made by hand (or by an earlier run) already exists: attach the builds to it.
+            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+              --title "Mission Finder $GITHUB_REF_NAME" \
+              --generate-notes
+          fi

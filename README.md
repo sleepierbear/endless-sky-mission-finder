@@ -114,7 +114,8 @@ The engine (`Sources/ESCore`) has no UI dependencies and builds on Linux, so the
 - **macOS**: runs the tests, builds a universal app and CLI, and uploads both zips as a build artifact.
 - **Tags `v*`**: also publishes a GitHub Release with the zips and generated notes.
 
-To release: `git tag v1.0.0 && git push origin v1.0.0`.
+To release: `git tag v1.0.0 && git push origin v1.0.0`. The workflow creates the release, or attaches
+the zips to it if you've already created it by hand.
 
 ## Project layout
 
